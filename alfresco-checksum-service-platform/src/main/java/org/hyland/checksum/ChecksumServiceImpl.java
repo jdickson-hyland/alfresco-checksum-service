@@ -100,7 +100,7 @@ public class ChecksumServiceImpl implements ChecksumService {
             return;
         }
         if (!nodeService.hasAspect(nodeRef, ChecksumModel.ASPECT_CHECKSUMABLE)) {
-            logger.debug("applyChecksum: adding cs:checksumable aspect to node " + nodeRef);
+            logger.debug("applyChecksum: adding csum:checksumable aspect to node " + nodeRef);
             nodeService.addAspect(nodeRef, ChecksumModel.ASPECT_CHECKSUMABLE, null);
         }
         Map<org.alfresco.service.namespace.QName, Serializable> props = new HashMap<>();
@@ -120,7 +120,7 @@ public class ChecksumServiceImpl implements ChecksumService {
 
         // Checksum is hex so injection is impossible; escaping is purely defensive
         String safeChecksum = checksum.replace("'", "\\'");
-        String query = "SELECT cs.cmis:objectId FROM cs:checksumable cs WHERE cs.cs:checksum = '" + safeChecksum + "'";
+        String query = "SELECT csum.cmis:objectId FROM csum:checksumable csum WHERE csum.csum:checksum = '" + safeChecksum + "'";
 
         ResultSet results = null;
         try {
@@ -139,7 +139,7 @@ public class ChecksumServiceImpl implements ChecksumService {
 
     @Override
     public Map<String, List<NodeRef>> findAllDuplicates() {
-        String query = "SELECT cs.cmis:objectId FROM cs:checksumable cs";
+        String query = "SELECT csum.cmis:objectId FROM csum:checksumable csum";
 
         ResultSet results = null;
         try {

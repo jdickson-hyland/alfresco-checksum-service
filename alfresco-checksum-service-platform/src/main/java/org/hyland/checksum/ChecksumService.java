@@ -14,7 +14,7 @@ public interface ChecksumService {
     String computeChecksum(NodeRef nodeRef, String algorithm);
 
     /**
-     * Computes the checksum and stores it on the node via the cs:checksumable aspect.
+     * Computes the checksum and stores it on the node via the csum:checksumable aspect.
      * Uses the configured default algorithm.
      */
     void applyChecksum(NodeRef nodeRef);

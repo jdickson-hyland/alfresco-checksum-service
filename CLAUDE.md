@@ -86,7 +86,7 @@ public void init() {
 </bean>
 ```
 
-Properties still need to be declared in `alfresco-checksum-service-platform-docker/src/main/docker/alfresco-global.properties`. Changes to that file require `./run.sh build_start` (not `reload_acs`) since it is baked into the Docker image, not the JAR.
+Properties still need to be declared in `alfresco-checksum-service-platform-docker/src/main/docker/alfresco-global.properties`. `./run.sh reload_acs` rebuilds the Docker image and restarts ACS, so changes to that file are picked up without a full `build_start`.
 
 ### Web Scripts
 

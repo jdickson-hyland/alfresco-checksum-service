@@ -8,10 +8,10 @@
         <aspects>
             <visible>
                 <aspect name="acme:securityClassified"/>
-                <aspect name="cs:checksumable"/>
+                <aspect name="csum:checksumable"/>
             </visible>
             <addable>
-                <!-- cs:checksumable is applied automatically by the behavior; not user-addable -->
+                <!-- csum:checksumable is applied automatically by the behavior; not user-addable -->
                 <aspect name="acme:securityClassified"/>
             </addable>
             <removeable>
@@ -40,23 +40,23 @@
     </config>
 
     <!--================================================================================================================
-        cs:checksumable aspect — read-only properties shown in document details
+        csum:checksumable aspect — read-only properties shown in document details
     =============================================================================================================-->
-    <config evaluator="aspect" condition="cs:checksumable">
+    <config evaluator="aspect" condition="csum:checksumable">
         <forms>
             <form>
                 <field-visibility>
-                    <show id="cs:checksum" for-mode="view"/>
-                    <show id="cs:checksumAlgorithm" for-mode="view"/>
-                    <show id="cs:checksumLastUpdated" for-mode="view"/>
+                    <show id="csum:checksum" for-mode="view"/>
+                    <show id="csum:checksumAlgorithm" for-mode="view"/>
+                    <show id="csum:checksumLastUpdated" for-mode="view"/>
                 </field-visibility>
                 <appearance>
-                    <set id="checksumSet" appearance="bordered-panel" label-id="form.set.label.cs.checksumable"/>
-                    <field id="cs:checksum" label-id="form.field.label.cs.checksum"
+                    <set id="checksumSet" appearance="bordered-panel" label-id="form.set.label.csum.checksumable"/>
+                    <field id="csum:checksum" label-id="form.field.label.csum.checksum"
                            set="checksumSet" read-only="true"/>
-                    <field id="cs:checksumAlgorithm" label-id="form.field.label.cs.checksumAlgorithm"
+                    <field id="csum:checksumAlgorithm" label-id="form.field.label.csum.checksumAlgorithm"
                            set="checksumSet" read-only="true"/>
-                    <field id="cs:checksumLastUpdated" label-id="form.field.label.cs.checksumLastUpdated"
+                    <field id="csum:checksumLastUpdated" label-id="form.field.label.csum.checksumLastUpdated"
                            set="checksumSet" read-only="true"/>
                 </appearance>
             </form>

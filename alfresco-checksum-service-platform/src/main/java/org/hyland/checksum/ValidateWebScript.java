@@ -46,7 +46,7 @@ public class ValidateWebScript extends DeclarativeWebScript {
 
         if (!nodeService.hasAspect(nodeRef, ChecksumModel.ASPECT_CHECKSUMABLE)) {
             status.setCode(Status.STATUS_BAD_REQUEST);
-            status.setMessage("Node does not have the cs:checksumable aspect applied. " +
+            status.setMessage("Node does not have the csum:checksumable aspect applied. " +
                 "Checksum has not been computed for this node.");
             status.setRedirect(true);
             return null;
