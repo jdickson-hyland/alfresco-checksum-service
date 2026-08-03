@@ -11,7 +11,7 @@
     <parent>
         <groupId>org.alfresco</groupId>
         <artifactId>checksum-service</artifactId>
-        <version>1.0.0</version>
+        <version>1.0.1-SNAPSHOT</version>
     </parent>
 
     <properties>
@@ -23,7 +23,7 @@
         <dependency>
             <groupId>org.alfresco</groupId>
             <artifactId>checksum-service-platform</artifactId>
-            <version>1.0.0</version>
+            <version>1.0.1-SNAPSHOT</version>
             <scope>test</scope>
         </dependency>
 
