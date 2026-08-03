@@ -2,25 +2,32 @@
 
 export COMPOSE_FILE_PATH="${PWD}/target/classes/docker/docker-compose.yml"
 
-if [ -z "${M2_HOME}" ]; then
-  export MVN_EXEC="mvn"
+# Build via dmvn by default so the local Maven repo lives in a Docker volume,
+# never on the host filesystem. Set DOCKER_MVN=false to use a host mvn instead.
+if [ "${DOCKER_MVN}" = "false" ]; then
+  if [ -z "${M2_HOME}" ]; then
+    export MVN_EXEC="mvn"
+  else
+    export MVN_EXEC="${M2_HOME}/bin/mvn"
+  fi
 else
-  export MVN_EXEC="${M2_HOME}/bin/mvn"
+  # Prefer a global `dmvn` on PATH; fall back to one in the project root.
+  export MVN_EXEC="$(command -v dmvn || echo "${PWD}/dmvn")"
 fi
 
 start() {
-    docker volume create alfresco-checksum-service-acs-volume
-    docker volume create alfresco-checksum-service-db-volume
-    docker volume create alfresco-checksum-service-ass-volume
+    docker volume create checksum-service-acs-volume
+    docker volume create checksum-service-db-volume
+    docker volume create checksum-service-ass-volume
     docker compose -f "$COMPOSE_FILE_PATH" up --build -d
 }
 
 start_share() {
-    docker compose -f "$COMPOSE_FILE_PATH" up --build -d alfresco-checksum-service-share
+    docker compose -f "$COMPOSE_FILE_PATH" up --build -d checksum-service-share
 }
 
 start_acs() {
-    docker compose -f "$COMPOSE_FILE_PATH" up --build -d alfresco-checksum-service-acs
+    docker compose -f "$COMPOSE_FILE_PATH" up --build -d checksum-service-acs
 }
 
 down() {
@@ -30,9 +37,9 @@ down() {
 }
 
 purge() {
-    docker volume rm -f alfresco-checksum-service-acs-volume
-    docker volume rm -f alfresco-checksum-service-db-volume
-    docker volume rm -f alfresco-checksum-service-ass-volume
+    docker volume rm -f checksum-service-acs-volume
+    docker volume rm -f checksum-service-db-volume
+    docker volume rm -f checksum-service-ass-volume
 }
 
 build() {
@@ -40,15 +47,15 @@ build() {
 }
 
 build_share() {
-    docker compose -f "$COMPOSE_FILE_PATH" kill alfresco-checksum-service-share
-    yes | docker compose -f "$COMPOSE_FILE_PATH" rm -f alfresco-checksum-service-share
-    $MVN_EXEC clean package -pl alfresco-checksum-service-share,alfresco-checksum-service-share-docker
+    docker compose -f "$COMPOSE_FILE_PATH" kill checksum-service-share
+    yes | docker compose -f "$COMPOSE_FILE_PATH" rm -f checksum-service-share
+    $MVN_EXEC clean package -pl checksum-service-share,checksum-service-share-docker
 }
 
 build_acs() {
-    docker compose -f "$COMPOSE_FILE_PATH" kill alfresco-checksum-service-acs
-    yes | docker compose -f "$COMPOSE_FILE_PATH" rm -f alfresco-checksum-service-acs
-    $MVN_EXEC clean package -pl alfresco-checksum-service-integration-tests,alfresco-checksum-service-platform,alfresco-checksum-service-platform-docker
+    docker compose -f "$COMPOSE_FILE_PATH" kill checksum-service-acs
+    yes | docker compose -f "$COMPOSE_FILE_PATH" rm -f checksum-service-acs
+    $MVN_EXEC clean package -pl checksum-service-integration-tests,checksum-service-platform,checksum-service-platform-docker
 }
 
 tail() {
@@ -60,11 +67,11 @@ tail_all() {
 }
 
 prepare_test() {
-    $MVN_EXEC verify -DskipTests=true -pl alfresco-checksum-service-platform,alfresco-checksum-service-integration-tests,alfresco-checksum-service-platform-docker
+    $MVN_EXEC verify -DskipTests=true -pl checksum-service-platform,checksum-service-integration-tests,checksum-service-platform-docker
 }
 
 test() {
-    $MVN_EXEC verify -pl alfresco-checksum-service-platform,alfresco-checksum-service-integration-tests
+    $MVN_EXEC verify -pl checksum-service-platform,checksum-service-integration-tests
 }
 
 case "$1" in

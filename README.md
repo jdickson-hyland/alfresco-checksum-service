@@ -6,7 +6,7 @@ Built with **Alfresco SDK 4.12.0**, targeting **ACS 25.2.0** community edition.
 
 ## Content Model
 
-The module defines a `csum:checksumable` aspect (namespace `http://www.hyland.org/model/checksum/1.0`) applied automatically to every `cm:content` node on upload:
+The module defines a `csum:checksumable` aspect (namespace `http://www.alfresco.org/model/checksum/1.0`) applied automatically to every `cm:content` node on upload:
 
 | Property | Type | Description |
 | --- | --- | --- |
@@ -108,7 +108,7 @@ The environment runs entirely in Docker: ACS on port 8080, Share on 8180, Postgr
 
 ### Configuration
 
-Custom properties are set in `alfresco-checksum-service-platform-docker/src/main/docker/alfresco-global.properties`. Changes to this file require `./run.sh build_start` to be baked into the Docker image.
+Custom properties are set in `checksum-service-platform-docker/src/main/docker/alfresco-global.properties`. Changes to this file require `./run.sh build_start` to be baked into the Docker image.
 
 ```properties
 checksum.algorithm=SHA-256
@@ -118,5 +118,5 @@ checksum.duplicates.reject=true
 ### Running unit tests
 
 ```bash
-mvn test -pl alfresco-checksum-service-platform
+mvn test -pl checksum-service-platform
 ```
