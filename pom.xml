@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?><project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
   <modelVersion>4.0.0</modelVersion>
-  <groupId>org.hyland</groupId>
-  <artifactId>alfresco-checksum-service</artifactId>
+  <groupId>org.alfresco</groupId>
+  <artifactId>checksum-service</artifactId>
   <version>1.0-SNAPSHOT</version>
-  <name>AIO - SDK 4.12.0</name>
-  <description>All-In-One (AIO) project for SDK 4.12.0</description>
+  <name>Checksum Service</name>
+  <description>Alfresco Content Services checksum extension - computes content digests, applies the csum:checksumable aspect, and detects duplicates (All-In-One project, SDK 4.12.0)</description>
   <packaging>pom</packaging>
   <prerequisites>
     <maven>3.3.0</maven>
@@ -29,7 +29,7 @@
     <!-- Environment configuration properties -->
     <share.port>8180</share.port>
     <share.debug.port>9898</share.debug.port>
-    <acs.host>alfresco-checksum-service-acs</acs.host>
+    <acs.host>checksum-service-acs</acs.host>
     <acs.port>8080</acs.port>
     <acs.debug.port>8888</acs.debug.port>
     <postgres.port>5555</postgres.port>
@@ -458,10 +458,10 @@
     </pluginRepository>
   </pluginRepositories>
   <modules>
-    <module>alfresco-checksum-service-platform</module>
-    <module>alfresco-checksum-service-share</module>
-    <module>alfresco-checksum-service-integration-tests</module>
-    <module>alfresco-checksum-service-platform-docker</module>
-    <module>alfresco-checksum-service-share-docker</module>
+    <module>checksum-service-platform</module>
+    <module>checksum-service-share</module>
+    <module>checksum-service-integration-tests</module>
+    <module>checksum-service-platform-docker</module>
+    <module>checksum-service-share-docker</module>
   </modules>
 </project>
